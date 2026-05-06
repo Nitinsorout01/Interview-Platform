@@ -101,3 +101,4 @@ function RecentSessions({ sessions, isLoading }) {
 }
 
 export default RecentSessions;
+

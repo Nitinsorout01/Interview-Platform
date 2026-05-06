@@ -1,38 +1,39 @@
-import mongoose from "mongoose";
+import mongoose from "mongoose"; // Import the Mongoose library to define database schemas
 
-const platformUserSchema = new mongoose.Schema(
+const platformUserSchema = new mongoose.Schema( // Define a new Mongoose schema for the platform users
   {
-    clerkId: {
-      type: String,
-      required: true,
-      unique: true,
-      index: true,
+    clerkId: { // The unique identifier provided by Clerk authentication
+      type: String, // Data type is a string
+      required: true, // This field is mandatory
+      unique: true, // Each clerkId must be unique in the database
+      index: true, // Create an index on this field for faster lookups
     },
-    email: {
-      type: String,
-      required: true,
-      unique: true,
+    email: { // The user's email address
+      type: String, // Data type is a string
+      required: true, // This field is mandatory
+      unique: true, // Each email must be unique in the database
     },
-    firstName: {
-      type: String,
-      default: "",
+    firstName: { // The user's first name
+      type: String, // Data type is a string
+      default: "", // Defaults to an empty string if not provided
     },
-    lastName: {
-      type: String,
-      default: "",
+    lastName: { // The user's last name
+      type: String, // Data type is a string
+      default: "", // Defaults to an empty string if not provided
     },
-    profileImageUrl: {
-      type: String,
-      default: "",
+    profileImageUrl: { // URL to the user's profile image
+      type: String, // Data type is a string
+      default: "", // Defaults to an empty string if not provided
     },
     // We can add roles later if there is a distinction between Interviewer and Candidate
-    role: {
-      type: String,
-      enum: ["USER", "ADMIN"],
-      default: "USER",
+    role: { // The user's role within the platform
+      type: String, // Data type is a string
+      enum: ["USER", "ADMIN"], // Restrict values to either "USER" or "ADMIN"
+      default: "USER", // Defaults to "USER"
     },
   },
-  { timestamps: true }
-);
+  { timestamps: true } // Automatically add 'createdAt' and 'updatedAt' fields to the document
+); // End of schema definition
 
-export const PlatformUser = mongoose.model("PlatformUser", platformUserSchema);
+export const PlatformUser = mongoose.model("PlatformUser", platformUserSchema); // Create and export the Mongoose model based on the schema
+

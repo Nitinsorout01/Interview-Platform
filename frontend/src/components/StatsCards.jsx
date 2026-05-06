@@ -3,7 +3,7 @@ import { TrophyIcon, UsersIcon } from "lucide-react";
 function StatsCards({ activeSessionsCount, recentSessionsCount }) {
   return (
     <div className="lg:col-span-1 grid grid-cols-1 gap-6">
-      {/* Active Count */}
+      {/* Active Count Card */}
       <div className="card bg-base-100 border-2 border-primary/20 hover:border-primary/40">
         <div className="card-body">
           <div className="flex items-center justify-between mb-3">
@@ -17,7 +17,7 @@ function StatsCards({ activeSessionsCount, recentSessionsCount }) {
         </div>
       </div>
 
-      {/* Recent Count */}
+      {/* Recent Count Card */}
       <div className="card bg-base-100 border-2 border-secondary/20 hover:border-secondary/40">
         <div className="card-body">
           <div className="flex items-center justify-between mb-3">
@@ -34,3 +34,4 @@ function StatsCards({ activeSessionsCount, recentSessionsCount }) {
 }
 
 export default StatsCards;
+

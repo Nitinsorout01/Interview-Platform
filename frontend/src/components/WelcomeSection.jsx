@@ -38,3 +38,4 @@ function WelcomeSection({ onCreateSession }) {
 }
 
 export default WelcomeSection;
+

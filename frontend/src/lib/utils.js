@@ -10,3 +10,4 @@ export const getDifficultyBadgeClass = (difficulty) => {
       return "badge-ghost";
   }
 };
+

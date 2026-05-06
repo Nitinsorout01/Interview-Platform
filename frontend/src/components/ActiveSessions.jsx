@@ -80,7 +80,7 @@ function ActiveSessions({ sessions, isLoading, isUserInSession }) {
                       </div>
                     </div>
                   </div>
-
+                  {/* Action Button Section */}
                   {session.participant && !isUserInSession(session) ? (
                     <button className="btn btn-disabled btn-sm">Full</button>
                   ) : (
@@ -107,3 +107,4 @@ function ActiveSessions({ sessions, isLoading, isUserInSession }) {
   );
 }
 export default ActiveSessions;
+
