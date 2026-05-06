@@ -35,7 +35,7 @@ const __dirname = path.dirname(__filename); // * Get the current directory name
 if (ENV.NODE_ENV === "production") { // * Check if the application is running in production mode
   app.use(express.static(path.join(__dirname, "../../frontend/dist"))); // * Serve static files from the frontend build directory
 
-  app.get("*", (req, res) => { // * Catch-all route to serve the React application
+  app.get(/.*/, (req, res) => { // * Catch-all route to serve the React application
     res.sendFile(path.resolve(__dirname, "../../frontend", "dist", "index.html")); // * Send the index.html file for any non-API routes
   });
 }
